@@ -18,9 +18,11 @@ Give clinic staff a simple way to manage patient turns so patients can wait for 
 - R5: “Call next” picks the lowest waiting token and marks it called.
 - R6: If something is refused, or nobody is waiting, nothing changes and the page shows a clear message.
 - R7: The data is still there after refreshing the page.
+- R8: The phone field shows a fixed `+92` prefix. The user enters exactly 10 digits after it; letters, spaces, punctuation, and other lengths are refused. The saved phone number includes `+92` followed by those 10 digits.
 
 ## Edge cases
 - A booking without a non-empty name or phone number is refused without changing the token list or the next token number.
+- A phone entry that is not exactly 10 digits after the fixed `+92` prefix is refused without changing the token list or the next token number.
 - Duplicate waiting phone numbers, a full daily queue, and attempts to cancel a token that is not waiting are refused without changing data.
 - Calling next when nobody is waiting is refused without changing data.
 - Cancelled token numbers remain in the history and are not reused.
@@ -30,3 +32,4 @@ Give clinic staff a simple way to manage patient turns so patients can wait for 
 
 ## Change log
 - Version 1: documented the client brief and Task 1 scope.
+- Version 2: specified the Pakistan phone input format and saved value.

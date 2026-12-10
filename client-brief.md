@@ -16,6 +16,7 @@
 - R5: “Call next” picks the lowest waiting token and marks it called.
 - R6: If something is refused, or nobody is waiting, nothing changes and the page shows a clear message.
 - R7: The data is still there after refreshing the page.
+- R8: The phone field shows a fixed `+92` prefix. The user enters exactly 10 digits after it; letters, spaces, punctuation, and other lengths are refused. The saved phone number includes `+92` followed by those 10 digits.
 
 ## Not included
 - Login, SMS, automatic new day. This version is for one day only.
