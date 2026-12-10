@@ -134,9 +134,15 @@ function reportAction(result, successMessage) {
 document.getElementById("booking-form").addEventListener("submit", event => {
   event.preventDefault();
   const form = event.currentTarget;
+  const phoneDigits = form.elements.phone.value;
+  if (!/^[0-9]{10}$/.test(phoneDigits)) {
+    showMessage("Enter exactly 10 digits after +92.", "error");
+    return;
+  }
+
   const result = clinic.book({
     name: form.elements.name.value,
-    phone: form.elements.phone.value
+    phone: `+92${phoneDigits}`
   });
 
   if (result.ok) {

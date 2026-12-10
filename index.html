@@ -35,6 +35,14 @@
       border-radius: 6px;
       font: inherit;
     }
+    .phone-input {
+      display: flex;
+      align-items: center;
+      border: 1px solid #aebfb8;
+      border-radius: 6px;
+    }
+    .phone-prefix { padding-left: 12px; color: #516760; }
+    .phone-input input { flex: 1; border: 0; }
     button {
       min-height: 42px;
       padding: 9px 14px;
@@ -90,7 +98,10 @@
         </label>
         <label>
           Phone number
-          <input name="phone" type="tel" autocomplete="tel" required>
+          <span class="phone-input">
+            <span class="phone-prefix" aria-hidden="true">+92</span>
+            <input name="phone" type="text" inputmode="numeric" autocomplete="tel-national" required>
+          </span>
         </label>
         <button type="submit">Book token</button>
       </form>
