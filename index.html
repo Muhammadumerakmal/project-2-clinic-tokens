@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic Tokens</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, sans-serif;
+      color: #17332d;
+      background: #f2f7f5;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 16px; }
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { margin-bottom: 8px; }
+    h2 { margin: 0 0 8px; font-size: 1.2rem; }
+    .intro { margin-top: 0; color: #516760; }
+    .panel {
+      margin-top: 22px;
+      padding: 22px;
+      border: 1px solid #d5e4de;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 4px 16px rgb(23 51 45 / 5%);
+    }
+    .booking-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
+    label { display: grid; gap: 6px; font-weight: 600; }
+    input {
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid #aebfb8;
+      border-radius: 6px;
+      font: inherit;
+    }
+    button {
+      min-height: 42px;
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 6px;
+      background: #176b54;
+      color: white;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #10513f; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #81b9a7; outline-offset: 2px; }
+    .button--secondary { min-height: 34px; padding: 6px 10px; background: #edf4f1; color: #244b3f; }
+    .button--secondary:hover { background: #dcebe5; }
+    .queue-heading, .token-row, .token-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    #queue-count { margin: 0; color: #516760; font-size: .92rem; }
+    .message { min-height: 24px; margin: 16px 0; font-weight: 600; }
+    .message--error { color: #a32626; }
+    .message--success { color: #176b54; }
+    .message--info { color: #516760; }
+    #token-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .token-row { padding: 14px; border: 1px solid #e0e9e5; border-radius: 8px; }
+    .token-details { display: grid; gap: 5px; overflow-wrap: anywhere; }
+    .token-details span { color: #516760; }
+    .status-badge { padding: 5px 9px; border-radius: 999px; font-size: .85rem; text-transform: capitalize; }
+    .status-badge--waiting { background: #e4f4eb; color: #17613e; }
+    .status-badge--called { background: #e7effb; color: #24528a; }
+    .status-badge--cancelled { background: #f2eeee; color: #6b5555; }
+    .empty-state { padding: 18px 4px; color: #516760; }
+    @media (max-width: 640px) {
+      body { padding: 20px 12px; }
+      .booking-form { grid-template-columns: 1fr; }
+      .queue-heading { align-items: flex-start; flex-direction: column; }
+      .token-row { align-items: flex-start; flex-direction: column; }
+      .token-actions { width: 100%; justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Clinic Tokens</h1>
+      <p class="intro">Book patient turns and manage the daily waiting queue.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="booking-heading">
+      <h2 id="booking-heading">Book a patient</h2>
+      <form class="booking-form" id="booking-form">
+        <label>
+          Patient name
+          <input name="name" type="text" autocomplete="name" required>
+        </label>
+        <label>
+          Phone number
+          <input name="phone" type="tel" autocomplete="tel" required>
+        </label>
+        <button type="submit">Book token</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="queue-heading">
+      <div class="queue-heading">
+        <div>
+          <h2 id="queue-heading">Patient queue</h2>
+          <p id="queue-count"></p>
+        </div>
+        <button type="button" id="call-next">Call next patient</button>
+      </div>
+      <p class="message message--info" id="message" role="status" aria-live="polite"></p>
+      <ul id="token-list" aria-label="Clinic tokens"></ul>
+    </section>
+  </main>
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
