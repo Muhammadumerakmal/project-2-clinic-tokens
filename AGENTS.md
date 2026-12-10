@@ -25,6 +25,7 @@
 
 ## My rules (add 3 to 5 of your own)
 Write rules about HOW AI should work, not new features.
--
--
--
+- Make the smallest change that fully completes the requested task; leave unrelated files and behavior untouched.
+- Before editing, explain the intended changes and why they are needed.
+- Do one task at a time, and stop when that task is complete.
+- Run relevant checks after changes and report their actual results.
